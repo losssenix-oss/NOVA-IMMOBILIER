@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA IMMOBILIER</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bleu: #0c1b33; --gold: #d4af37; --white: #fff; --gray: #64748b; --light: #f8f9fa; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; color: #1e293b; background: var(--white); }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        header { background: var(--bleu); color: white; padding: 20px 0; position: sticky; top: 0; z-index: 100; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: white; text-decoration: none; }
+        .logo span { color: var(--gold); }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 500; cursor: pointer; }
+        .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+        .btn { display: inline-block; background: var(--gold); color: var(--bleu); padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 600; border: none; cursor: pointer; }
+        .hero { background: linear-gradient(rgba(12,27,51,0.7), rgba(12,27,51,0.6)), url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover; color: white; text-align: center; padding: 120px 20px; }
+        .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+        section { padding: 80px 0; display: none; }
+        section.active { display: block; }
+        .section-title { text-align: center; font-size: 2.2rem; color: var(--bleu); margin-bottom: 2rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .card { background: var(--light); padding: 1.5rem; border-radius: 12px; }
+        .card img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem; }
+        .price { color: var(--gold); font-weight: 700; font-size: 1.2rem; }
+        footer { background: var(--bleu); color: white; text-align: center; padding: 2rem 0; }
+        @media (max-width: 700px) { .nav-links { display: none; } .hero h1 { font-size: 2.2rem; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo" onclick="showPage('accueil')">NOVA <span>IMMOBILIER</span></a>
+                <ul class="nav-links">
+                    <li><a onclick="showPage('accueil')" class="active" id="link-accueil">Accueil</a></li>
+                    <li><a onclick="showPage('biens')" id="link-biens">Nos biens</a></li>
+                    <li><a onclick="showPage('contact')" id="link-contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PAGE ACCUEIL -->
+    <section id="accueil" class="active">
+        <div class="hero">
+            <div class="container">
+                <h1>Trouvez votre bien à Abidjan</h1>
+                <p>Maisons, appartements et terrains avec NOVA IMMOBILIER</p>
+                <button class="btn" onclick="showPage('biens')" style="margin-top:1.5rem;">Voir les biens</button>
+            </div>
+        </div>
+        <div style="padding:80px 0;">
+            <div class="container">
+                <h2 class="section-title">Biens en vedette</h2>
+                <div class="grid">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Villa">
+                        <h3>Villa - Cocody</h3>
+                        <div class="price">285 000 000 FCFA</div>
+                        <p>5 chambres • 450 m²</p>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Appartement">
+                        <h3>Appartement - Plateau</h3>
+                        <div class="price">1 850 000 FCFA / mois</div>
+                        <p>3 chambres • 180 m²</p>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Maison">
+                        <h3>Maison - Riviera</h3>
+                        <div class="price">195 000 000 FCFA</div>
+                        <p>4 chambres • 320 m²</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE BIENS -->
+    <section id="biens">
+        <div class="container">
+            <h1 class="section-title">Nos biens disponibles</h1>
+            <div class="grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Villa">
+                    <h3>Villa contemporaine - Cocody</h3>
+                    <div class="price">285 000 000 FCFA</div>
+                    <p>5 chambres • 450 m² • Piscine</p>
+                    <button class="btn" onclick="showPage('contact')" style="margin-top:1rem;">Demander des infos</button>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Appartement">
+                    <h3>Appartement - Plateau</h3>
+                    <div class="price">1 850 000 FCFA / mois</div>
+                    <p>3 chambres • 180 m² • Vue lagune</p>
+                    <button class="btn" onclick="showPage('contact')" style="margin-top:1rem;">Demander des infos</button>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Maison">
+                    <h3>Maison familiale - Riviera</h3>
+                    <div class="price">195 000 000 FCFA</div>
+                    <p>4 chambres • 320 m² • Garage</p>
+                    <button class="btn" onclick="showPage('contact')" style="margin-top:1rem;">Demander des infos</button>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Appartement">
+                    <h3>Appartement - Marcory</h3>
+                    <div class="price">950 000 FCFA / mois</div>
+                    <p>2 chambres • 110 m² • Meublé</p>
+                    <button class="btn" onclick="showPage('contact')" style="margin-top:1rem;">Demander des infos</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE CONTACT -->
+    <section id="contact">
+        <div class="container" style="max-width:700px;">
+            <h1 class="section-title">Contactez-nous</h1>
+            <p style="text-align:center; margin-bottom:2rem; color:var(--gray);">
+                Abidjan, Côte d'Ivoire<br>
+                Téléphone : +225 07 00 00 00 00<br>
+                Email : contact@novaimmobilier.ci
+            </p>
+            <form onsubmit="event.preventDefault(); alert('Merci pour votre message !');" style="background:var(--light); padding:2rem; border-radius:12px;">
+                <div style="margin-bottom:1rem;">
+                    <input type="text" placeholder="Votre nom" required style="width:100%; padding:12px; border:1px solid #ddd; border-radius:6px;">
+                </div>
+                <div style="margin-bottom:1rem;">
+                    <input type="email" placeholder="Votre email" required style="width:100%; padding:12px; border:1px solid #ddd; border-radius:6px;">
+                </div>
+                <div style="margin-bottom:1rem;">
+                    <textarea placeholder="Votre message" rows="5" required style="width:100%; padding:12px; border:1px solid #ddd; border-radius:6px;"></textarea>
+                </div>
+                <button type="submit" class="btn" style="width:100%;">Envoyer le message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NOVA IMMOBILIER • Abidjan, Côte d'Ivoire</p>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(page) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById(page).classList.add('active');
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            document.getElementById('link-' + page).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
